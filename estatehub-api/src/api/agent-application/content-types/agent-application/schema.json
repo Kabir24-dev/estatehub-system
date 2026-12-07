@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "agent_applications",
+  "info": {
+    "singularName": "agent-application",
+    "pluralName": "agent-applications",
+    "displayName": "Agent Application"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "licenseNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "experienceYears": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "bio": {
+      "type": "text"
+    },
+    "applicationStatus": {
+      "type": "enumeration",
+      "required": true,
+      "default": "pending",
+      "enum": ["pending", "approved", "rejected"]
+    },
+    "adminNote": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "applicant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}
